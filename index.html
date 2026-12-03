@@ -70,7 +70,15 @@
     <div class="hero-in">
       <div>
         <p class="pill shadow-sm">Abierta a nuevas oportunidades</p>
-        <h1 id="titulo-inicio">Cielo Tatiana<br>Villanueva Socla</h1>
+        <div class="hero-title">
+          <h1 id="titulo-inicio">Cielo Tatiana<br>Villanueva Socla</h1>
+          <div class="hero-logo-frame">
+            <img class="hero-logo" src="sky-solutions-logo.jpg" alt="Logotipo de Sky Solutions">
+            <svg class="hero-logo-trace" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="3" y="3" width="94" height="94" rx="8" pathLength="100"></rect>
+            </svg>
+          </div>
+        </div>
         <p class="rol">Estudiante de Programación especializada en la creación y diseño de páginas web. Aprendo cada día y estoy abierta a nuevos desafíos en tecnología.</p>
         <a class="boton shadow-md" href="#contacto">Contáctame</a>
     <a class="boton sec" href="plantilla-sin-datos.html">Ver plantilla de este portafolio</a>
@@ -94,9 +102,6 @@
   <section id="quien-soy">
     <h2>¿Quién soy?</h2>
     <div class="quien">
-      <div class="foto shadow-md" role="img" aria-label="Iniciales de Cielo Villanueva">
-        <img src="sky-solutions-logo.jpg" alt="Sky Solutions">
-      </div>
       <div>
         <p>Soy estudiante de Programación con especialidad en creación y diseño de páginas web. Actualmente realizo mi práctica profesional en el área de soluciones informáticas, donde aplico y fortalezco lo aprendido en mi formación.</p>
         <p>Me enfoco en construir sitios web claros, ordenados y adaptables a distintos dispositivos. Sin embargo, no me limito a un solo ámbito: cada día busco ampliar mis conocimientos y explorar otras áreas de la tecnología.</p>
@@ -396,6 +401,35 @@
   agregarGrupo("Más usados", USADOS);
   agregarGrupo("Todos los idiomas", OTROS);
 
+  var traductorSolicitado = false;
+  function ampliarIdiomasGoogle() {
+    var idiomasGoogle = document.querySelector("#google_translate_element .goog-te-combo");
+    if (!idiomasGoogle) return false;
+
+    var usados = Object.create(null);
+    USADOS.forEach(function (idioma) { usados[idioma[0]] = true; });
+    var disponibles = Array.prototype.slice.call(idiomasGoogle.options)
+      .filter(function (opcion) { return opcion.value && !usados[opcion.value]; })
+      .map(function (opcion) { return [opcion.value, opcion.textContent, opcion.textContent]; })
+      .sort(function (a, b) { return a[1].localeCompare(b[1], "es"); });
+    if (!disponibles.length) return false;
+
+    var grupos = selIdioma.querySelectorAll("optgroup");
+    var todos = Array.prototype.filter.call(grupos, function (grupo) { return grupo.label === "Todos los idiomas"; })[0];
+    if (!todos) {
+      agregarGrupo("Todos los idiomas", []);
+      todos = selIdioma.querySelector('optgroup[label="Todos los idiomas"]');
+    }
+    todos.innerHTML = "";
+    disponibles.forEach(function (idioma) {
+      var opcion = document.createElement("option");
+      opcion.value = idioma[0];
+      opcion.textContent = idioma[1];
+      todos.appendChild(opcion);
+    });
+    return true;
+  }
+
   function idiomaGuardado() { var m = document.cookie.match(/googtrans=\/[^\/]+\/([\w-]+)/); return m ? m[1] : "es"; }
   function borrarCookieIdioma() {
     var pasado = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
@@ -404,17 +438,30 @@
     document.cookie = pasado + "; domain=." + location.hostname;
   }
   function cargarTraductor() {
-    var codigos = USADOS.concat(OTROS).map(function (l) { return l[0]; }).filter(function (c) { return c !== "es"; }).join(",");
+    if (traductorSolicitado) return;
+    traductorSolicitado = true;
     window.googleTranslateElementInit = function () {
-      new google.translate.TranslateElement({ pageLanguage: "es", includedLanguages: codigos, autoDisplay: false }, "google_translate_element");
+      var contenedor = document.getElementById("google_translate_element");
+      var observador = new MutationObserver(function () {
+        if (ampliarIdiomasGoogle()) observador.disconnect();
+      });
+      observador.observe(contenedor, { childList: true, subtree: true });
+      new google.translate.TranslateElement({ pageLanguage: "es", autoDisplay: false }, "google_translate_element");
+      if (ampliarIdiomasGoogle()) observador.disconnect();
     };
     var sc = document.createElement("script");
     sc.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-    sc.async = true; document.body.appendChild(sc);
+    sc.async = true;
+    sc.onerror = function () {
+      traductorSolicitado = false;
+      console.error("No fue posible cargar el traductor de Google; se mantiene la lista inicial de idiomas.");
+    };
+    document.body.appendChild(sc);
   }
   var actual = idiomaGuardado();
   if (selIdioma.querySelector('option[value="' + actual + '"]')) selIdioma.value = actual;
   if (actual !== "es") cargarTraductor();
+  selIdioma.addEventListener("focus", cargarTraductor);
   selIdioma.addEventListener("change", function () {
     if (location.protocol !== "http:" && location.protocol !== "https:") {
       alert("La traducción funciona cuando la página está publicada en internet.");

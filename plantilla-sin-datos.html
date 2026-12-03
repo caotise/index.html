@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plantilla de portafolio personal</title>
+<meta name="description" content="Plantilla gratuita y editable para crear tu propio portafolio personal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var theme = localStorage.getItem("tema");
+    if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+    var size = parseInt(localStorage.getItem("texto"), 10);
+    if (size >= 85 && size <= 150) root.style.fontSize = size + "%";
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="marca" href="#inicio">[Tu nombre]</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav id="menu-principal" aria-label="Principal">
+      <ul>
+        <li><a href="#quien-soy">¿Quién soy?</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#educacion">Educación</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#redes">Redes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li class="menu-contactos">
+          <strong class="menu-contactos-titulo">Mis contactos</strong>
+          <div class="menu-contactos-links">
+            <a href="mailto:tu-correo@ejemplo.com">Correo · tu-correo@ejemplo.com</a>
+            <a href="https://wa.me/0000000000">WhatsApp</a>
+            <a href="https://www.linkedin.com/in/tu-perfil">LinkedIn</a>
+            <a href="https://github.com/tu-usuario">GitHub</a>
+          </div>
+        </li>
+        <li class="ajustes-li">
+          <div class="ajustes" id="ajustes" role="group" aria-label="Preferencias de lectura">
+            <div class="aj-cab"><strong>Texto y apariencia</strong><button type="button" class="aj-cerrar" aria-label="Cerrar preferencias">×</button></div>
+            <div class="aj-fila">
+              <div class="aj-tit"><span>Tamaño del texto</span><span class="aj-val" id="t-valor">100%</span></div>
+              <div class="seg">
+                <button type="button" id="t-menos" aria-label="Achicar letra">A−</button>
+                <button type="button" id="t-reset" aria-label="Tamaño normal">Normal</button>
+                <button type="button" id="t-mas" aria-label="Agrandar letra">A+</button>
+              </div>
+            </div>
+            <div class="aj-fila">
+              <div class="aj-tit"><span>Apariencia</span></div>
+              <div class="seg">
+                <button type="button" id="tema-claro" aria-pressed="false">Claro</button>
+                <button type="button" id="tema-oscuro" aria-pressed="false">Oscuro</button>
+                <button type="button" id="tema-auto" aria-pressed="false">Auto</button>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <button class="ajustes-btn" type="button" aria-label="Preferencias de texto y apariencia" aria-expanded="false" aria-controls="ajustes"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section id="inicio" class="hero" aria-labelledby="titulo-inicio">
+  <div class="hero-in">
+    <div>
+      <p class="pill shadow-sm">Disponible para oportunidades</p>
+      <h1 id="titulo-inicio">[Tu nombre]</h1>
+      <p class="rol">[Tu profesión, especialidad o el tipo de trabajo que buscas.]</p>
+      <a class="boton shadow-md" href="#contacto">Contáctame</a>
+      <a class="boton sec" href="#como-usar">Cómo usar esta plantilla</a>
+    </div>
+    <aside class="ficha shadow-xl" aria-label="Resumen profesional">
+      <div class="mono" aria-hidden="true">TÚ</div>
+      <div class="fnombre">[Tu nombre]</div>
+      <div class="frol">[Profesión o especialidad]</div>
+      <dl>
+        <div><dt>Ubicación</dt><dd>[Ciudad, país]</dd></div>
+        <div><dt>Especialidad</dt><dd>[Tu especialidad]</dd></div>
+        <div><dt>Situación actual</dt><dd>[Estudiando, trabajando o buscando empleo]</dd></div>
+        <div><dt>Correo</dt><dd>[tu-correo@ejemplo.com]</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<main>
+  <section id="quien-soy">
+    <h2>¿Quién soy?</h2>
+    <p>[Preséntate brevemente. Cuenta qué haces, qué te interesa y qué te gustaría aportar.]</p>
+    <ul class="datos">
+      <li><strong>Ubicación:</strong> [Ciudad, país]</li>
+      <li><strong>Especialidad:</strong> [Tu área de estudio o trabajo]</li>
+      <li><strong>Objetivo:</strong> [Qué oportunidad buscas]</li>
+    </ul>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    <ol class="linea">
+      <li>
+        <p class="periodo">[Mes y año – Mes y año o Actualidad]</p>
+        <h3>[Cargo o función]</h3>
+        <p class="lugar">[Empresa u organización] · [Ciudad]</p>
+        <ul class="logros">
+          <li>[Describe una responsabilidad o logro.]</li>
+          <li>[Añade otro resultado o habilidad relevante.]</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="educacion">
+    <h2>Educación</h2>
+    <ol class="linea">
+      <li>
+        <h3>[Título, curso o especialidad]</h3>
+        <p class="lugar">[Institución] · [Ciudad]</p>
+        <p class="periodo">[Año de inicio – año de término o En curso]</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <div class="proyecto">
+      <article class="item">
+        <h3>[Nombre del proyecto]</h3>
+        <p>[Explica brevemente el objetivo y tu participación.]</p>
+        <ul>
+          <li>[Tecnología, herramienta o tarea utilizada.]</li>
+          <li>[Resultado o aprendizaje principal.]</li>
+        </ul>
+        <p><a href="#proyectos">[Agrega aquí el enlace a este proyecto]</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <h3 class="sub" style="margin-top:0">Habilidades técnicas</h3>
+    <ul class="chips">
+      <li>[Herramienta o tecnología]</li>
+      <li>[Conocimiento]</li>
+      <li>[Habilidad técnica]</li>
+    </ul>
+    <h3 class="sub">Competencias personales</h3>
+    <ul class="chips">
+      <li>[Trabajo en equipo]</li>
+      <li>[Organización]</li>
+      <li>[Comunicación]</li>
+    </ul>
+  </section>
+
+  <section id="redes">
+    <h2>Redes y contacto</h2>
+    <div class="redes">
+      <a class="red" href="https://wa.me/0000000000" rel="noopener"><strong>WhatsApp</strong><span class="t">[Tu número con código de país]</span></a>
+      <a class="red" href="https://www.linkedin.com/in/tu-perfil" rel="noopener"><strong>LinkedIn</strong><span class="t">[Enlace a tu perfil]</span></a>
+      <a class="red" href="https://github.com/tu-usuario" rel="noopener"><strong>GitHub</strong><span class="t">[Enlace a tus proyectos]</span></a>
+      <a class="red" href="https://www.instagram.com/tu-usuario" rel="noopener"><strong>Instagram</strong><span class="t">[Enlace a tu perfil]</span></a>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="cta">
+      <h2>Contacto</h2>
+      <p>[Invita a las personas a contactarte por oportunidades o proyectos.]</p>
+      <a class="boton" href="mailto:tu-correo@ejemplo.com">tu-correo@ejemplo.com</a>
+    </div>
+  </section>
+
+  <section id="como-usar">
+    <h2>Usa esta plantilla</h2>
+    <div class="aviso">
+      <p>Descarga los dos archivos y guárdalos en la misma carpeta. Edita el HTML, reemplaza el texto entre corchetes con tu información y cambia los enlaces de contacto. No agregues datos personales que no quieras publicar.</p>
+      <a class="boton" href="plantilla-sin-datos.html" download="plantilla-portafolio.html">Descargar plantilla HTML</a>
+      <a class="boton" href="style.css" download="style.css">Descargar estilos CSS</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <div>
+      <div class="pie-marca"><span class="logo" aria-hidden="true">TÚ</span><span>[Tu nombre]</span></div>
+      <p>[Una frase breve sobre tu profesión o especialidad.]</p>
+    </div>
+    <div>
+      <h3>Navegación</h3>
+      <ul>
+        <li><a href="#quien-soy">¿Quién soy?</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tu contacto</h3>
+      <ul>
+        <li><a href="mailto:tu-correo@ejemplo.com">tu-correo@ejemplo.com</a></li>
+        <li><a href="https://wa.me/0000000000">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie-fin">
+    <div>
+      <p>© 2026 Cielo Tatiana Villanueva Socla. Todos los derechos reservados.</p>
+      <nav aria-label="Legal">
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="terminos.html">Términos y condiciones</a>
+        <a href="#inicio">Volver arriba</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.querySelector("header.nav");
+  var menuButton = document.querySelector(".menu-btn");
+  var settingsButton = document.querySelector(".ajustes-btn");
+  var closeButton = document.querySelector(".aj-cerrar");
+  var root = document.documentElement;
+  var steps = [85, 100, 115, 130, 150];
+  var size = parseInt(root.style.fontSize, 10) || 100;
+  var less = document.getElementById("t-menos");
+  var more = document.getElementById("t-mas");
+  var normal = document.getElementById("t-reset");
+  var sizeValue = document.getElementById("t-valor");
+  var light = document.getElementById("tema-claro");
+  var dark = document.getElementById("tema-oscuro");
+  var automatic = document.getElementById("tema-auto");
+
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch (error) {}
+  }
+  function setTextSize(value) {
+    size = value;
+    root.style.fontSize = size === 100 ? "" : size + "%";
+    sizeValue.textContent = size + "%";
+    less.disabled = size <= steps[0];
+    more.disabled = size >= steps[steps.length - 1];
+    normal.disabled = size === 100;
+    save("texto", size);
+  }
+  function setTheme(theme) {
+    if (theme) {
+      root.setAttribute("data-theme", theme);
+      save("tema", theme);
+    } else {
+      root.removeAttribute("data-theme");
+      try { localStorage.removeItem("tema"); } catch (error) {}
+    }
+    light.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+    dark.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    automatic.setAttribute("aria-pressed", theme ? "false" : "true");
+  }
+  less.addEventListener("click", function () { setTextSize(steps[Math.max(steps.indexOf(size) - 1, 0)]); });
+  more.addEventListener("click", function () { setTextSize(steps[Math.min(steps.indexOf(size) + 1, steps.length - 1)]); });
+  normal.addEventListener("click", function () { setTextSize(100); });
+  light.addEventListener("click", function () { setTheme("light"); });
+  dark.addEventListener("click", function () { setTheme("dark"); });
+  automatic.addEventListener("click", function () { setTheme(""); });
+  setTextSize(size);
+  setTheme(root.getAttribute("data-theme") || "");
+
+  menuButton.addEventListener("click", function () {
+    var open = header.classList.toggle("nav-open");
+    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+    menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  });
+  header.querySelectorAll("nav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      header.classList.remove("nav-open", "ajustes-abierto");
+      menuButton.setAttribute("aria-expanded", "false");
+      settingsButton.setAttribute("aria-expanded", "false");
+    });
+  });
+  settingsButton.addEventListener("click", function () {
+    var open = header.classList.toggle("ajustes-abierto");
+    settingsButton.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  closeButton.addEventListener("click", function () {
+    header.classList.remove("ajustes-abierto");
+    settingsButton.setAttribute("aria-expanded", "false");
+    settingsButton.focus();
+  });
+})();
+</script>
+</body>
+</html>
