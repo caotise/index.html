@@ -1,17 +1,17 @@
 :root {
---fondo:#f3f5f8; --superficie:#ffffff; --tinta:#14202b; --tenue:#506070; --linea:#d8dfe6;
+--fondo:#f3f5f8; --superficie:#ffffff; --tinta:#14202b; --tenue:#506070; --linea:#d8dfe6; --borde-ui:#66778a;
 --a1:#13395c; --a2:#2c7a92; --a3:#a8843f; --a4:#a8843f; --acento:#1b5a8a;
 --fuente:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) { --fondo:#0d1620; --superficie:#142130; --tinta:#e8edf2; --tenue:#9aa9b7; --linea:#243548;
+:root:not([data-theme="light"]) { --fondo:#0d1620; --superficie:#142130; --tinta:#e8edf2; --tenue:#9aa9b7; --linea:#243548; --borde-ui:#7f93a8;
 --a1:#7fb0d6; --a2:#5db2c4; --a3:#d1b070; --a4:#d1b070; --acento:#8ec1e6; }
 }
-:root[data-theme="dark"] { --fondo:#0d1620; --superficie:#142130; --tinta:#e8edf2; --tenue:#9aa9b7; --linea:#243548;
+:root[data-theme="dark"] { --fondo:#0d1620; --superficie:#142130; --tinta:#e8edf2; --tenue:#9aa9b7; --linea:#243548; --borde-ui:#7f93a8;
 --a1:#7fb0d6; --a2:#5db2c4; --a3:#d1b070; --a4:#d1b070; --acento:#8ec1e6; }
 :root[data-theme="dark"] { color-scheme:dark; } :root[data-theme="light"] { color-scheme:light; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:5.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 body { margin:0; background:var(--fondo); color:var(--tinta); font-family:var(--fuente); font-size:1.0625rem; line-height:1.7; }
 a { color:var(--acento); }
@@ -35,18 +35,17 @@ nav a:hover { color:var(--acento); }
 .hero-logo-trace { position:absolute; top:-7px; left:-7px; width:calc(100% + 14px); height:calc(100% + 14px); max-width:none; overflow:visible; pointer-events:none; z-index:2; }
 .hero-logo-trace rect { fill:none; stroke:#f3d183; stroke-width:1.8; stroke-linecap:round; stroke-dasharray:20 80; stroke-dashoffset:0; filter:drop-shadow(0 0 4px rgba(243,209,131,.8)); animation:lg-recorrer-cuadrado 4s linear 1; }
 .hero-logo-frame::after { content:""; position:absolute; inset:0; border-radius:12px; background-image:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%); background-size:250% 100%; background-repeat:no-repeat; background-position:100% 0; animation:lg-reflejo 4s ease-in-out 0s 1; pointer-events:none; }
-.hero .rol { font-size:clamp(1.05rem,2.2vw,1.3rem); color:rgba(255,255,255,.86); margin:1.4rem 0 2rem; max-width:31rem; }
+.hero .rol { font-size:clamp(1.05rem,2.2vw,1.3rem); color:rgba(255,255,255,.88); margin:1.4rem 0 2rem; max-width:31rem; }
 .boton { display:inline-block; padding:.8rem 1.5rem; border-radius:8px; background:var(--a1); color:#fff; font-weight:700; text-decoration:none; margin:0 .6rem .6rem 0; }
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .boton { color:#0d1620; } }
 :where(:root[data-theme="dark"]) .boton { color:#0d1620; }
 .hero .boton { background:#fff; color:#0c2238; }
-.hero .boton.sec { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5); }
+.hero .boton.sec { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); }
 .boton:hover { filter:brightness(1.08); }
 
+/* [Tailwind] .pill, .fnombre y .frol se movieron al HTML como clases de Tailwind */
 .ficha { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:1.7rem; }
 
-.fnombre { font-weight:800; font-size:1.25rem; line-height:1.2; }
-.frol { color:rgba(255,255,255,.75); margin-bottom:1.3rem; }
 .ficha dl { display:grid; gap:.85rem; margin:0; border-top:1px solid rgba(255,255,255,.18); padding-top:1.1rem; }
 .ficha dt { color:#d1b070; font-size:.82rem; font-weight:700; }
 .ficha dd { margin:.1rem 0 0; font-size:.98rem; overflow-wrap:anywhere; }
@@ -82,17 +81,16 @@ ul.logros li { margin-bottom:.45rem; }
 
 .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.6rem; }
 .chips li { background:var(--superficie); border:1px solid var(--linea); background:color-mix(in srgb,var(--a1) 10%,var(--superficie)); border:1px solid color-mix(in srgb,var(--a1) 28%,transparent); border-radius:6px; padding:.4rem .95rem; font-size:.97rem; font-weight:600; }
-.sub { font-size:1.15rem; font-weight:800; margin:2.6rem 0 1rem; }
+/* [Tailwind] .sub se movió al HTML */
 
 #contacto { padding-bottom:4rem; }
-.cta { background:linear-gradient(135deg,#0c2238,#17476e); color:#fff; border-radius:14px; padding:3rem 2rem; }
+/* [Tailwind] el contenedor .cta (fondo, radio, padding responsivo y color) se movió al HTML */
 .cta h2 { margin-bottom:1.6rem; } .cta h2::after { background:#d1b070; }
 .cta a { color:#fff; } .cta p { font-size:1.12rem; }
 .cta .boton { background:#fff; color:#0c2238; margin-top:.4rem; }
 .aviso { margin-top:2rem; padding:.8rem 1rem; border:1.5px dashed var(--a1); border-radius:8px; color:var(--tenue); font-size:.95rem; }
 footer { max-width:62rem; margin:0 auto; padding:2rem 1.5rem 3rem; color:var(--tenue); font-size:.92rem; }
 
-.pill { display:inline-block; margin:0 0 1.2rem; padding:.35rem .9rem; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.9rem; font-weight:600; color:#f0dfb4; background:rgba(255,255,255,.06); }
 .esencial { background:var(--superficie); border-bottom:1px solid var(--linea); }
 .esencial-in { max-width:62rem; margin:0 auto; padding:1.6rem 1.5rem; display:grid; gap:1.4rem; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); }
 .esencial dt { color:var(--tenue); font-size:.85rem; font-weight:700; }
@@ -110,17 +108,15 @@ footer { max-width:62rem; margin:0 auto; padding:2rem 1.5rem 3rem; color:var(--t
 footer.pie { max-width:none; padding:0; margin:0; background:#0c2238; color:#cfd9e4; font-size:.97rem; }
 .pie a { color:#fff; }
 .pie-in { max-width:62rem; margin:0 auto; padding:3.2rem 1.5rem 2rem; display:grid; gap:2.2rem; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); }
-.pie h3 { margin:0 0 .9rem; color:#d1b070; font-size:.95rem; font-weight:800; }
+/* [Tailwind] .pie h3 y .pie-marca se movieron al HTML */
 .pie ul { list-style:none; margin:0; padding:0; display:grid; gap:.5rem; }
 .pie p { max-width:22rem; }
-.pie-marca { display:flex; align-items:center; gap:.8rem; font-weight:800; color:#fff; margin-bottom:.8rem; }
 
 .pie .fila { display:flex; gap:.6rem; align-items:center; }
 .pie .fila svg { color:#d1b070; flex:none; }
-.pie .soc { display:flex; gap:.7rem; margin-top:1rem; }
+/* [Tailwind] el contenedor .soc y el borde de .pie-fin se movieron al HTML */
 .pie .soc a { width:2.4rem; height:2.4rem; border-radius:50%; border:1px solid rgba(255,255,255,.3); display:grid; place-items:center; }
 .pie .soc a:hover { border-color:#d1b070; }
-.pie-fin { border-top:1px solid rgba(255,255,255,.14); }
 .pie-fin div { max-width:62rem; margin:0 auto; padding:1.2rem 1.5rem 1.8rem; display:flex; flex-wrap:wrap; gap:.6rem 2rem; justify-content:space-between; font-size:.9rem; }
 .pie-fin p { margin:0; max-width:none; }
 .pie-fin nav { display:flex; gap:1.4rem; flex-wrap:wrap; }
@@ -238,7 +234,7 @@ h2 { margin-bottom:1.6rem; }
 .linea li { padding:1.1rem; }
 .linea li::before { left:calc(-1.3rem - 7px); }
 .item { padding:1.2rem; }
-.cta { padding:2rem 1.25rem; }
+/* [Tailwind] el padding móvil del .cta ahora es px-5 py-8 en el HTML */
 .cta .boton { display:block; text-align:center; max-width:100%; overflow-wrap:anywhere; }
 .pie-in { padding-top:2.4rem; gap:1.8rem; }
 .pie-fin div { flex-direction:column; gap:.8rem; }
@@ -312,4 +308,60 @@ body { top:0 !important; }
 /* ===== Accesibilidad (WCAG) ===== */
 .saltar { position:absolute; left:1rem; top:-4rem; z-index:30; padding:.7rem 1.1rem; background:var(--superficie); color:var(--tinta); font-weight:700; border-radius:8px; border:2px solid var(--a3); }
 .saltar:focus { top:1rem; }
-.solo-lector { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+/* [Tailwind] .solo-lector se reemplazó por la clase sr-only de Tailwind */
+
+/* ===== Formulario de contacto (EmailJS) ===== */
+.formulario { display:grid; gap:1.15rem; max-width:40rem; margin:1.8rem 0 2rem; }
+.formulario .nota { margin:0; font-size:.98rem; color:#e3ebf3; }
+.campo { display:grid; gap:.4rem; }
+.campo label { font-weight:700; color:#fff; }
+.campo input, .campo textarea { width:100%; min-height:2.9rem; padding:.75rem .9rem; font:inherit; color:#14202b; background:#fff; border:2px solid #fff; border-radius:8px; }
+.campo textarea { min-height:9rem; resize:vertical; }
+.campo input[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color:#fca5a5; box-shadow:0 0 0 3px rgba(252,165,165,.45); }
+.campo .error { margin:0; min-height:0; color:#fecaca; font-weight:700; font-size:.97rem; max-width:none; }
+.campo .error:empty { display:none; }
+.formulario input:focus-visible, .formulario textarea:focus-visible, .formulario button:focus-visible { outline:3px solid #f3d183; outline-offset:3px; }
+.formulario .trampa { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.formulario button.boton { border:0; cursor:pointer; font:inherit; font-weight:700; justify-self:start; margin:0; }
+.formulario button.boton[disabled] { opacity:.75; cursor:progress; }
+.estado-form { margin:0; padding:.85rem 1rem; border:2px solid; border-radius:8px; color:#fff; font-size:1.02rem; font-weight:600; max-width:none; }
+.estado-form:empty { display:none; }
+.estado-form.ok { border-color:#86efac; background:rgba(134,239,172,.14); }
+.estado-form.mal { border-color:#fca5a5; background:rgba(252,165,165,.14); }
+.cta .privacidad { font-size:.95rem; color:#e3ebf3; }
+.cta .privacidad a { color:#fff; }
+.cta .directo { margin-top:2rem; padding-top:1.6rem; border-top:1px solid rgba(255,255,255,.25); }
+@media (max-width: 40rem) { .formulario button.boton { justify-self:stretch; width:100%; } }
+
+/* ===== Ajustes visuales WCAG 2.2 (AA) ===== */
+/* 1.4.11 Contraste de componentes: bordes de botones, selectores y controles con al menos 3:1 */
+.menu-btn, .ajustes-btn, .seg, .ajustes select { border-color:var(--borde-ui); }
+.aj-tit .aj-val { border-color:var(--borde-ui); }
+
+/* 2.4.7 y 2.4.13 Foco siempre visible, en todos los elementos interactivos y sobre fondos oscuros */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline:3px solid var(--a3); outline-offset:3px; }
+.hero :focus-visible, .cta :focus-visible, .pie :focus-visible { outline-color:#f3d183; }
+
+/* 2.5.8 Tamaño mínimo del objetivo: enlaces del pie con al menos 24 px de alto */
+.pie ul a, .pie-fin nav a { display:inline-block; padding:.3rem 0; min-height:1.75rem; }
+
+/* 1.4.1 Los enlaces dentro de párrafos se distinguen por subrayado, no solo por color */
+p a, li a { text-decoration-thickness:.09em; text-underline-offset:.18em; }
+nav a, .red, .boton, .marca, .pie .soc a { text-decoration:none; }
+
+/* Preferencia del sistema: más contraste */
+@media (prefers-contrast: more) {
+:root { --tenue:#33414f; --linea:#66778a; --borde-ui:#33414f; }
+:root[data-theme="dark"] { --tenue:#c5d1dc; --linea:#8da0b3; --borde-ui:#c5d1dc; }
+.item, .linea li, .red, .chips li, .datos li { border-color:var(--linea); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) { --tenue:#c5d1dc; --linea:#8da0b3; --borde-ui:#c5d1dc; }
+}
+
+/* Modo de colores forzados (Windows alto contraste) */
+@media (forced-colors: active) {
+.boton, .red, .item, .campo input, .campo textarea { border:1px solid CanvasText; }
+.progreso { background:Highlight; }
+.estado-form { border-color:CanvasText; }
+}
