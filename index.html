@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- Tailwind CSS (Play CDN). Preflight desactivado para no alterar el CSS existente -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config = { corePlugins: { preflight: false } };</script>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
@@ -69,7 +70,8 @@
 <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
     <div class="hero-in">
       <div>
-        <p class="pill shadow-sm">Abierta a nuevas oportunidades</p>
+        <!-- Tailwind: pill (inline-block, margen, padding, borde, radio, color y fondo) -->
+        <p class="inline-block mb-5 px-3.5 py-1.5 border border-solid border-white/35 rounded-full text-[.9rem] font-semibold text-amber-200 bg-white/5 shadow-sm">Abierta a nuevas oportunidades</p>
         <div class="hero-title">
           <h1 id="titulo-inicio">Cielo Tatiana<br>Villanueva Socla</h1>
           <div class="hero-logo-frame">
@@ -85,13 +87,14 @@
       </div>
       <aside class="ficha shadow-xl" aria-label="Resumen">
         <div class="mono" aria-hidden="true">CV</div>
-        <div class="fnombre" translate="no">Cielo Tatiana Villanueva Socla</div>
-        <div class="frol">Estudiante de Programación</div>
+        <!-- Tailwind: nombre y rol de la ficha -->
+        <div class="text-xl font-extrabold leading-tight" translate="no">Cielo Tatiana Villanueva Socla</div>
+        <div class="mb-5 text-white/80">Estudiante de Programación</div>
         <dl>
           <div><dt>Ubicación</dt><dd>Viña del Mar, Chile</dd></div>
           <div><dt>Especialidad</dt><dd>Creación y diseño de páginas web</dd></div>
           <div><dt>Práctica profesional</dt><dd>Raúl Rodríguez Soluciones Informáticas EIRL</dd></div>
-          <div><dt>Correo</dt><dd><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cielosocla6@gmail.com" target="_blank" rel="noopener">cielosocla6@gmail.com<span class="solo-lector"> (se abre en una pestaña nueva)</span></a></dd></div>
+          <div><dt>Correo</dt><dd><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cielosocla6@gmail.com" target="_blank" rel="noopener">cielosocla6@gmail.com<span class="sr-only"> (se abre en una pestaña nueva)</span></a></dd></div>
         </dl>
       </aside>
     </div>
@@ -176,7 +179,8 @@
   <section id="habilidades">
     <h2>Habilidades</h2>
 
-    <h3 class="sub" style="margin-top:0">Habilidades técnicas</h3>
+    <!-- Tailwind: subtítulos de habilidades -->
+    <h3 class="text-[1.15rem] font-extrabold mb-4" style="margin-top:0">Habilidades técnicas</h3>
     <ul class="chips">
       <li>Creación y diseño de páginas web</li>
       <li>Desarrollo web (en formación continua)</li>
@@ -188,7 +192,7 @@
       <!-- Agrega aquí tus lenguajes y herramientas, por ejemplo: <li>HTML y CSS</li> -->
     </ul>
 
-    <h3 class="sub">Competencias personales</h3>
+    <h3 class="text-[1.15rem] font-extrabold mt-10 mb-4">Competencias personales</h3>
     <ul class="chips">
       <li>Responsabilidad y compromiso</li>
       <li>Organización y planificación</li>
@@ -201,7 +205,7 @@
       <li>Disposición para asumir nuevos desafíos</li>
     </ul>
 
-    <h3 class="sub">Skills adicionales</h3>
+    <h3 class="text-[1.15rem] font-extrabold mt-10 mb-4">Skills adicionales</h3>
     <ul class="logros">
       <li>Interés en el desarrollo tecnológico y la innovación digital.</li>
       <li>Motivación por el crecimiento y desarrollo profesional.</li>
@@ -220,14 +224,49 @@
     </div>
   </section>
 
-  <section id="contacto">
-    <div class="cta">
-    <h2>Contacto</h2>
-    <p>¿Tienes una oportunidad o un proyecto en mente? Escríbeme y conversamos.</p>
-    <p>
-      <a class="boton" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cielosocla6@gmail.com" target="_blank" rel="noopener">cielosocla6@gmail.com<span class="solo-lector"> (se abre en una pestaña nueva)</span></a><br>
-      Viña del Mar, Chile
-    </p>
+  <section id="contacto" aria-labelledby="titulo-contacto">
+    <!-- Tailwind: contenedor del contacto (degradado, radio, color y padding responsivo) -->
+    <div class="cta bg-gradient-to-br from-[#0c2238] to-[#17476e] text-white rounded-2xl px-5 py-8 sm:px-8 sm:py-12">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <p>¿Tienes una oportunidad o un proyecto en mente? Escríbeme y conversamos.</p>
+
+      <form id="form-contacto" class="formulario" novalidate>
+        <p class="nota">Los campos marcados con asterisco (*) son obligatorios.</p>
+
+        <div class="campo">
+          <label for="from_name">Nombre <span aria-hidden="true">*</span></label>
+          <input type="text" id="from_name" name="from_name" autocomplete="name" maxlength="80" required aria-required="true" aria-describedby="err-nombre">
+          <p class="error" id="err-nombre"></p>
+        </div>
+
+        <div class="campo">
+          <label for="reply_to">Correo electrónico <span aria-hidden="true">*</span></label>
+          <input type="email" id="reply_to" name="reply_to" autocomplete="email" maxlength="120" required aria-required="true" aria-describedby="err-correo">
+          <p class="error" id="err-correo"></p>
+        </div>
+
+        <div class="campo">
+          <label for="message">Mensaje <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="6" maxlength="2000" required aria-required="true" aria-describedby="err-mensaje"></textarea>
+          <p class="error" id="err-mensaje"></p>
+        </div>
+
+        <!-- Campo trampa contra bots: las personas no lo ven ni lo usan -->
+        <div class="trampa" aria-hidden="true">
+          <label for="website">No completar este campo</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="boton" id="enviar">Enviar mensaje</button>
+        <p class="estado-form" id="estado-form" role="status" aria-live="polite"></p>
+        <p class="privacidad">Uso tus datos solo para responderte. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+      </form>
+
+      <p class="directo">
+        También puedes escribirme directamente:<br>
+        <a class="boton" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cielosocla6@gmail.com" target="_blank" rel="noopener">cielosocla6@gmail.com<span class="sr-only"> (se abre en una pestaña nueva)</span></a><br>
+        Viña del Mar, Chile
+      </p>
     </div>
   </section>
 
@@ -236,11 +275,12 @@
 <footer class="pie">
   <div class="pie-in">
     <div>
-      <div class="pie-marca" translate="no"><span class="logo" aria-hidden="true">CV</span><span>Cielo Tatiana Villanueva Socla</span></div>
+      <!-- Tailwind: marca del pie -->
+      <div class="flex items-center gap-3 mb-3 font-extrabold text-white" translate="no"><span class="logo" aria-hidden="true">CV</span><span>Cielo Tatiana Villanueva Socla</span></div>
       <p>Estudiante de Programación especializada en la creación y diseño de páginas web.</p>
     </div>
     <div>
-      <h3>Navegación</h3>
+      <h3 class="m-0 mb-3.5 text-[.95rem] font-extrabold text-amber-300">Navegación</h3>
       <ul>
         <li><a href="#quien-soy">¿Quién soy?</a></li>
         <li><a href="#experiencia">Experiencia</a></li>
@@ -251,12 +291,13 @@
       </ul>
     </div>
     <div>
-      <h3>Contacto</h3>
+      <h3 class="m-0 mb-3.5 text-[.95rem] font-extrabold text-amber-300">Contacto</h3>
       <ul>
         <li class="fila"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Viña del Mar, Chile</span></li>
-        <li class="fila"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cielosocla6@gmail.com" target="_blank" rel="noopener">cielosocla6@gmail.com<span class="solo-lector"> (se abre en una pestaña nueva)</span></a></li>
+        <li class="fila"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cielosocla6@gmail.com" target="_blank" rel="noopener">cielosocla6@gmail.com<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
       </ul>
-      <div class="soc">
+      <!-- Tailwind: contenedor de redes del pie -->
+      <div class="soc flex gap-3 mt-4">
         <a href="https://wa.me/56971263219" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
         <a href="https://www.linkedin.com/in/cielo-villanueva-664795450" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         <a href="https://github.com/caotise" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -264,9 +305,10 @@
       </div>
     </div>
   </div>
-  <div class="pie-fin">
+  <!-- Tailwind: línea divisoria superior del pie final -->
+  <div class="pie-fin border-t border-solid border-white/15">
     <div>
-      <p>© <span id="anio">2026</span> Cielo Tatiana Villanueva Socla. Todos los derechos reservados.</p>
+      <p>©️ <span id="anio">2026</span> Cielo Tatiana Villanueva Socla. Todos los derechos reservados.</p>
       <nav aria-label="Legal">
         <a href="privacidad.html">Política de privacidad</a>
         <a href="terminos.html">Términos y condiciones</a>
@@ -277,6 +319,9 @@
 </footer>
 
 <div id="google_translate_element" class="gt-oculto" translate="no" aria-hidden="true"></div>
+
+<!-- EmailJS (SDK oficial, versión fija) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 
 <script>
   document.getElementById("anio").textContent = new Date().getFullYear();
@@ -303,7 +348,7 @@
         obs.unobserve(el);
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll("main section > h2, .quien, .linea > li, .proyecto, .grid .item, .chips, .sub, ul.logros, .redes .red, .cta").forEach(function (el, i) {
+    document.querySelectorAll("main section > h2, .quien, .linea > li, .proyecto, .grid .item, .chips, h3.font-extrabold, ul.logros, .redes .red, .cta").forEach(function (el, i) {
       el.classList.add("reveal");
       var hermanos = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.style.animationDelay = Math.min(hermanos, 4) * 0.06 + "s";
@@ -484,6 +529,89 @@
   document.addEventListener("click", function (e) { if (!menu.contains(e.target)) cerrarAjustes(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("ajustes-abierto")) { cerrarAjustes(); btnAjustes.focus(); } });
   menu.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", cerrarAjustes); });
+
+  // ===== Formulario de contacto con EmailJS =====
+  // Reemplaza estos 3 valores por los de tu cuenta de EmailJS (https://dashboard.emailjs.com):
+  //   Service ID  -> Email Services
+  //   Template ID -> Email Templates
+  //   Public Key  -> Account > General
+  var EMAILJS = {
+    serviceId:  "TU_SERVICE_ID",
+    templateId: "TU_TEMPLATE_ID",
+    publicKey:  "TU_PUBLIC_KEY"
+  };
+
+  var formContacto = document.getElementById("form-contacto");
+  if (formContacto) {
+    var estadoForm = document.getElementById("estado-form");
+    var btnEnviar = document.getElementById("enviar");
+    var textoBoton = btnEnviar.textContent;
+    var CAMPOS = [
+      { id: "from_name", err: "err-nombre",  vacio: "Escribe tu nombre." },
+      { id: "reply_to",  err: "err-correo",  vacio: "Escribe tu correo electrónico.", formato: "Escribe un correo válido, por ejemplo nombre@dominio.com." },
+      { id: "message",   err: "err-mensaje", vacio: "Escribe tu mensaje." }
+    ];
+
+    function mostrarEstado(tipo, texto) {
+      estadoForm.className = "estado-form" + (tipo ? " " + tipo : "");
+      estadoForm.textContent = texto;
+    }
+    function credencialesListas() {
+      return ["serviceId", "templateId", "publicKey"].every(function (k) { return EMAILJS[k] && EMAILJS[k].indexOf("TU_") !== 0; });
+    }
+    function validarFormulario() {
+      var primero = null;
+      CAMPOS.forEach(function (c) {
+        var el = document.getElementById(c.id), er = document.getElementById(c.err), v = el.value.trim(), msg = "";
+        if (!v) msg = c.vacio;
+        else if (c.formato && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = c.formato;
+        er.textContent = msg ? "Error: " + msg : "";
+        if (msg) { el.setAttribute("aria-invalid", "true"); if (!primero) primero = el; }
+        else el.removeAttribute("aria-invalid");
+      });
+      if (primero) primero.focus();
+      return !primero;
+    }
+    CAMPOS.forEach(function (c) {
+      document.getElementById(c.id).addEventListener("input", function () {
+        this.removeAttribute("aria-invalid");
+        document.getElementById(c.err).textContent = "";
+      });
+    });
+
+    formContacto.addEventListener("submit", function (e) {
+      e.preventDefault();
+      mostrarEstado("", "");
+      if (!validarFormulario()) { mostrarEstado("mal", "Error: revisa los campos marcados e inténtalo de nuevo."); return; }
+
+      // Campo trampa: si un bot lo llenó, se finge éxito sin enviar nada
+      if (formContacto.elements["website"].value) { formContacto.reset(); mostrarEstado("ok", "Mensaje enviado. ¡Gracias por escribirme!"); return; }
+
+      if (!credencialesListas()) {
+        console.warn("EmailJS: faltan las credenciales (serviceId, templateId, publicKey) en el script del formulario.");
+        mostrarEstado("mal", "Error: el formulario aún no está activo. Mientras tanto, escríbeme a cielosocla6@gmail.com.");
+        return;
+      }
+      if (!window.emailjs) {
+        mostrarEstado("mal", "Error: no se pudo cargar el servicio de envío. Revisa tu conexión o escríbeme a cielosocla6@gmail.com.");
+        return;
+      }
+
+      btnEnviar.disabled = true; btnEnviar.textContent = "Enviando…"; formContacto.setAttribute("aria-busy", "true");
+      emailjs.sendForm(EMAILJS.serviceId, EMAILJS.templateId, formContacto, { publicKey: EMAILJS.publicKey })
+        .then(function () {
+          formContacto.reset();
+          mostrarEstado("ok", "Mensaje enviado. Gracias por escribirme, te responderé pronto.");
+        })
+        .catch(function (err) {
+          console.error("EmailJS:", err);
+          mostrarEstado("mal", "Error: no se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos o escríbeme a cielosocla6@gmail.com.");
+        })
+        .then(function () {
+          btnEnviar.disabled = false; btnEnviar.textContent = textoBoton; formContacto.removeAttribute("aria-busy");
+        });
+    });
+  }
 </script>
 </body>
 </html>
