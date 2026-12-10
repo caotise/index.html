@@ -1,4 +1,4 @@
-const CACHE_NAME = 'Cielo-v1.';
+const CACHE_NAME = 'Cielo-v2.';
 const urlsToCache = [
   '/',
   './index.html',
@@ -10,7 +10,7 @@ const urlsToCache = [
   './plantilla-sin-datos.html',
 
   './logo_sky_solutions_192x192.png',
-  './logo_sky_solutions_512x512..png',
+  './logo_sky_solutions_512x512.png',
   
 ];
 
