@@ -9,8 +9,8 @@ const urlsToCache = [
   './terminos.html',
   './plantilla-sin-datos.html',
 
-  './diavolo192.png',
-  './diavolo512.png',
+  './logo_sky_solutions_192x192.png',
+  './logo_sky_solutions_512x512..png',
   
 ];
 
