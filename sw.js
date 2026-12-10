@@ -1,12 +1,13 @@
-const CACHE_NAME = 'gaston-v1.';
+const CACHE_NAME = 'Cielo-v1.';
 const urlsToCache = [
   '/',
   './index.html',
-  './estilo.css',
+  './style.css',
   './manifest.json',
-  './sobremi.html',
-  './estudios.html',
-  './contacto.html',
+  './script.js',
+  './privacidad.html',
+  './terminos.html',
+  './plantilla-sin-datos.html',
 
   './diavolo192.png',
   './diavolo512.png',
