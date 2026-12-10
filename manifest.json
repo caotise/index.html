@@ -17,13 +17,13 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "/assets/img/logo-512x512.png",
+      "src": "logo_sky_solutions_512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {    
-      "src": "/assets/img/logo-192x192.png",
+      "src": "logo_sky_solutions_192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"    
