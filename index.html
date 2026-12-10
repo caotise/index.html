@@ -12,10 +12,12 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config = { corePlugins: { preflight: false } };</script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="logo-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo_sky_solutions_192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="logo_sky_solutions_512x512.png">
+  <link rel="manifest" href="/manifest.json">
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var z=parseInt(localStorage.getItem("texto"),10);if(z>=85&&z<=150)d.style.fontSize=z+"%";}catch(e){}})();</script>
 </head>
+  
 <body>
 <a class="saltar" href="#inicio">Saltar al contenido</a>
 
@@ -615,6 +617,20 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script src="script.js"></script>
-
+<script>
+     
+        // Registrar el Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado:', registration);
+                    })
+                    .catch(error => {
+                        console.error('Error al registrar el Service Worker:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
